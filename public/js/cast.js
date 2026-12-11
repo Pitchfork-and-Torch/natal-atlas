@@ -16,7 +16,7 @@ import {
   sep,
   norm,
   chironLon,
-} from "./ephemeris.js?v=1.2.8";
+} from "./ephemeris.js?v=1.2.9";
 import {
   bodyHeadline,
   bodyReading,
@@ -31,7 +31,7 @@ import {
   themeTwoLights,
   themeVocation,
   themeUnknownTime,
-} from "./lexicon.js?v=1.2.8";
+} from "./lexicon.js?v=1.2.9";
 
 export const ASPECT_DEFS = [
   { type: "conjunction", angle: 0, orb: 8 },
@@ -362,6 +362,16 @@ export function transitsToNatal(natalBodies, date) {
   return { transits, hits: hits.slice(0, 24) };
 }
 
+function assertCivil(y, month, day, hour, minute) {
+  if (!Number.isInteger(y) || y < 1800 || y > 2100) throw new Error("Year must be from 1800 to 2100.");
+  if (!Number.isInteger(month) || month < 1 || month > 12) throw new Error("Month must be from 1 to 12.");
+  const probe = new Date(Date.UTC(y, month - 1, day));
+  const real = probe.getUTCFullYear() === y && probe.getUTCMonth() === month - 1 && probe.getUTCDate() === day;
+  if (!Number.isInteger(day) || !real) throw new Error("That day does not exist in that month.");
+  if (!Number.isInteger(hour) || hour < 0 || hour > 23) throw new Error("Hour must be from 0 to 23.");
+  if (!Number.isInteger(minute) || minute < 0 || minute > 59) throw new Error("Minute must be from 0 to 59.");
+}
+
 export function castChart(input) {
   const y = Number(input.year);
   const month = Number(input.month);
@@ -371,6 +381,9 @@ export function castChart(input) {
   const tz = input.timeZone || "UTC";
   const lat = Number(input.lat);
   const lon = Number(input.lon);
+  assertCivil(y, month, day, hour, minute);
+  if (!Number.isFinite(lat) || lat < -90 || lat > 90) throw new Error("Latitude must be from -90 to 90.");
+  if (!Number.isFinite(lon) || lon < -180 || lon > 180) throw new Error("Longitude must be from -180 to 180.");
   const date = zonedCivilToUtc(y, month, day, hour, minute, tz);
   const motions = planetMotions(date);
   const timeUnknown = Boolean(input.timeUnknown);

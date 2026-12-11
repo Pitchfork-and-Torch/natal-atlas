@@ -1,8 +1,8 @@
 /* Transit scrub window, returns, secondary progressions. */
 
 import { SearchSunLongitude, Body } from "../vendor/astronomy-engine.js";
-import { geoEclipticLon, chironLon, meanNorthNode, PLANET_META } from "./ephemeris.js?v=1.2.8";
-import { transitsToNatal, castChart } from "./cast.js?v=1.2.8";
+import { geoEclipticLon, chironLon, meanNorthNode, PLANET_META } from "./ephemeris.js?v=1.2.9";
+import { transitsToNatal, castChart } from "./cast.js?v=1.2.9";
 
 export const DAY = 86400000;
 export const HOUR = 3600000;

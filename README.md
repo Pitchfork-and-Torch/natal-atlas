@@ -29,6 +29,20 @@ python -m http.server 8768 --directory public
 
 Then open http://127.0.0.1:8768/
 
+## Tests
+
+```bash
+node scripts/test_ephemeris.mjs
+node scripts/test_wheel.mjs
+node scripts/test_vault.mjs
+node scripts/test_cities.mjs
+node scripts/test_plate.mjs
+```
+
+## Source
+
+https://github.com/Pitchfork-and-Torch/natal-atlas
+
 ## Deploy
 
 Cloudflare Pages project `astrochart-jonbailey`, directory `public/`.

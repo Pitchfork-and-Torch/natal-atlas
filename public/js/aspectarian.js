@@ -1,6 +1,6 @@
 /* Natal aspectarian: engraved triangle, not a planet-tile grid. */
 
-import { HARD } from "./wheel.js?v=1.2.8";
+import { HARD } from "./wheel.js?v=1.2.9";
 
 const ORDER = [
   "sun", "moon", "mercury", "venus", "mars",

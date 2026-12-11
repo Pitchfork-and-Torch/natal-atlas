@@ -1,8 +1,8 @@
 /* atlas.js - selection, inspector, pattern solos, keyboard.
    Builds the read model from a computed chart and binds it to the wheel and the dock. */
 
-import { NatalWheel, HARD, cssTint, norm } from "./wheel.js?v=1.2.8";
-import { aspectarianTable } from "./aspectarian.js?v=1.2.8";
+import { NatalWheel, HARD, cssTint, norm } from "./wheel.js?v=1.2.9";
+import { aspectarianTable } from "./aspectarian.js?v=1.2.9";
 
 /* --------------------------------------------------------------- format */
 
