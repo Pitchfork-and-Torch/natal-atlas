@@ -18,7 +18,7 @@
   --wine: oklch(0.45 0.11 22);
   --text: var(--bone);
   --text-2: oklch(0.93 0.02 85 / 0.7);
-  --text-3: oklch(0.93 0.02 85 / 0.48);
+  --text-3: oklch(0.93 0.02 85 / 0.62);
   --line: oklch(0.93 0.02 85 / 0.1);
   --line-2: oklch(0.93 0.02 85 / 0.2);
   --line-3: oklch(0.93 0.02 85 / 0.34);
@@ -1593,6 +1593,13 @@ body.is-loading .stage {
   align-items: end;
   margin-bottom: 1.5rem;
 }
+.time-tools .btn {
+  max-width: 100%;
+  min-width: 0;
+  justify-content: center;
+  white-space: normal;
+  text-align: center;
+}
 .time-tools .field-full { grid-column: 1 / -1; }
 .time-tools input[type="range"] {
   width: 100%;
@@ -1626,6 +1633,9 @@ body.is-loading .stage {
 @media (max-width: 899.98px) {
   .time-tools { grid-template-columns: 1fr 1fr; }
   .time-tools .field-full { grid-column: 1 / -1; }
+}
+@media (max-width: 719.98px) {
+  .time-tools { grid-template-columns: 1fr; }
 }
 .transit-list {
   display: grid;

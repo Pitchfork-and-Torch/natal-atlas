@@ -9,11 +9,11 @@ const data = {
       url: "https://astrochart.jonbailey.xyz/",
       applicationCategory: "LifestyleApplication",
       operatingSystem: "Web",
-      softwareVersion: "1.2.8",
+      softwareVersion: "1.2.9",
       license: "https://github.com/Pitchfork-and-Torch/natal-atlas/blob/main/LICENSE",
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       description: "Cast a natal chart in the browser. Tropical wheel, houses, transits, and synastry. Nothing is uploaded.",
-      image: "https://astrochart.jonbailey.xyz/og.jpg?v=1.2.8",
+      image: "https://astrochart.jonbailey.xyz/og.jpg?v=1.2.9",
       author: { "@type": "Person", name: "Jon Bailey", url: "https://jonbailey.xyz/" },
       isPartOf: { "@type": "WebSite", name: "Jon Bailey", url: "https://jonbailey.xyz/" },
     },
@@ -58,6 +58,14 @@ const data = {
           acceptedAnswer: {
             "@type": "Answer",
             text: "Yes. Save a chart in the Vault and set it as the outer ring, or overlay this minute.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How do I wind time?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "After a cast, the chronograph under the wheel winds Hour, Day, Month, Year, or Decade. Arrow keys step. Space plays. Nothing is uploaded.",
           },
         },
       ],

@@ -7,9 +7,9 @@
   <meta name="description" content="Cast a natal chart in the browser. Tropical wheel, houses, transits, and synastry. Nothing is uploaded.">
   <link rel="canonical" href="https://astrochart.jonbailey.xyz/">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=1.2.8">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=1.2.8" sizes="180x180">
-  <link rel="apple-touch-icon" href="./icon-512.png?v=1.2.8" sizes="512x512">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=1.2.9">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=1.2.9" sizes="180x180">
+  <link rel="apple-touch-icon" href="./icon-512.png?v=1.2.9" sizes="512x512">
   <link rel="alternate" type="text/plain" href="https://astrochart.jonbailey.xyz/llms.txt">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#171512">
@@ -18,8 +18,8 @@
   <meta property="og:url" content="https://astrochart.jonbailey.xyz/">
   <meta property="og:title" content="Natal Atlas">
   <meta property="og:description" content="Cast a natal chart in the browser. Tropical wheel, houses, transits, and synastry. Nothing is uploaded.">
-  <meta property="og:image" content="https://astrochart.jonbailey.xyz/og.jpg?v=1.2.8">
-  <meta property="og:image:secure_url" content="https://astrochart.jonbailey.xyz/og.jpg?v=1.2.8">
+  <meta property="og:image" content="https://astrochart.jonbailey.xyz/og.jpg?v=1.2.9">
+  <meta property="og:image:secure_url" content="https://astrochart.jonbailey.xyz/og.jpg?v=1.2.9">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -30,21 +30,21 @@
   <meta name="twitter:creator" content="@suddenlyjon">
   <meta name="twitter:title" content="Natal Atlas">
   <meta name="twitter:description" content="Cast a natal chart in the browser. Tropical wheel, houses, transits, and synastry. Nothing is uploaded.">
-  <meta name="twitter:image" content="https://astrochart.jonbailey.xyz/og.jpg?v=1.2.8">
+  <meta name="twitter:image" content="https://astrochart.jonbailey.xyz/og.jpg?v=1.2.9">
   <meta name="twitter:image:alt" content="Natal Atlas. Cast a nativity in the browser.">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Natal Atlas","url":"https://astrochart.jonbailey.xyz/","description":"Cast a natal chart in the browser. Tropical wheel, houses, transits, and synastry. Nothing is uploaded.","applicationCategory":"LifestyleApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"softwareVersion":"1.2.8"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Natal Atlas","url":"https://astrochart.jonbailey.xyz/","description":"Cast a natal chart in the browser. Tropical wheel, houses, transits, and synastry. Nothing is uploaded.","applicationCategory":"LifestyleApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"softwareVersion":"1.2.9"}</script>
   <link rel="preload" href="./fonts/fontshare/clash-display/woff2/ClashDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/fontshare/clash-display/woff2/ClashDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/fontshare/satoshi/woff2/Satoshi-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/fontshare/satoshi/woff2/Satoshi-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./fonts/fontshare/fonts.css">
   <link rel="stylesheet" href="./fonts/fontshare/tokens.css">
-  <link rel="stylesheet" href="./css/atlas.css?v=1.2.8">
+  <link rel="stylesheet" href="./css/atlas.css?v=1.2.9">
   <script type="module" src="./js/seo.js"></script>
-  <script type="module" src="./js/boot.js?v=1.2.8"></script>
+  <script type="module" src="./js/boot.js?v=1.2.9"></script>
 </head>
 <body class="is-loading is-waiting">
-  <a class="skip" href="#top">Skip to the wheel</a>
+  <a class="skip" href="#stage">Skip to the wheel</a>
 
   <!-- Atmosphere plate: photo at low opacity under a solid ink scrim. Never carries text. -->
   <div class="plate" aria-hidden="true">
@@ -322,6 +322,10 @@
           <dd>Yes. Save a chart in the Vault and set it as the outer ring. Rings are mutually exclusive: transits, progressed, or vault.</dd>
           <dt>How do I wind time?</dt>
           <dd>After a cast, the chronograph under the wheel winds Hour, Day, Month, Year, or Decade. Arrow keys step. Space plays. Nothing is uploaded.</dd>
+          <dt>What is the chronograph?</dt>
+          <dd>After you cast, chapter 06 winds Hour, Day, Month, Year, or Decade. Exact transit hits appear as jewels. Solar, lunar, Jupiter, and Saturn returns are first-class jumps. Nothing is uploaded.</dd>
+          <dt>How do I set the birth place?</dt>
+          <dd>Type a city name. Matching cities appear as you type. You can also enter latitude, longitude, and timezone, or use this location.</dd>
         </dl>
         <p class="mono">Clash Display and Satoshi, Indian Type Foundry via Fontshare. MIT. <a href="https://github.com/Pitchfork-and-Torch/natal-atlas">GitHub</a></p>
       </footer>
@@ -454,7 +458,8 @@
       <div class="vault-actions">
         <button type="button" class="btn" id="vault-save">Save this chart</button>
         <button type="button" class="btn btn-ghost" id="vault-export">Export JSON</button>
-        <label class="btn btn-ghost vault-import">Import JSON<input type="file" id="vault-import" accept="application/json,.json" hidden></label>
+        <button type="button" class="btn btn-ghost" id="vault-import-btn">Import JSON</button>
+        <input type="file" id="vault-import" accept="application/json,.json" hidden>
       </div>
       <ul class="vault-list" id="vault-list"></ul>
     </div>

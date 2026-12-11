@@ -2,7 +2,7 @@
 
 > Cast a natal chart in the browser. Tropical wheel, houses, transits, and synastry. Nothing is uploaded.
 
-- Version: 1.2.8 Chronograph
+- Version: 1.2.9 Chronograph
 - License: MIT
 - Code: https://github.com/Pitchfork-and-Torch/natal-atlas
 - Site: https://astrochart.jonbailey.xyz/
@@ -24,10 +24,10 @@ Q: Which zodiac and houses?
 A: Tropical. Porphyry, whole sign, or equal. Solar chart if time is unknown.
 
 Q: Can two charts share a wheel?
-A: Yes. Vault Outer ring, or Outer: this minute, draws a bi-wheel with synastry.
+A: Yes. Save a chart in the Vault and choose Outer ring, or set the wheel to This minute. Rings are mutually exclusive: transits, progressed, or a vault chart.
 
 ## Related
 
 Jon Bailey hub: https://jonbailey.xyz/
 
-Last reviewed: 2026-09-22
+Last reviewed: 2026-12-10

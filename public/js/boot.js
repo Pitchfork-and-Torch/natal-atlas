@@ -1,11 +1,11 @@
 /* boot.js - empty wheel until a chart is cast. */
 
-import { NatalWheel, cssTint, clusterLegendMarks } from "./wheel.js?v=1.2.8";
-import { buildModel, createAtlas, el, fmtPos, fmtPosHouse, fmtDelta, fmtCoord, soloLabel } from "./atlas.js?v=1.2.8";
-import { castChart, parseBirthForm, rehouse, synastryHits } from "./cast.js?v=1.2.8";
-import { searchCities, ensureCities, findCityByTz, TIMEZONES } from "./cities.js?v=1.2.8";
-import { waitingChart } from "./ephemeris.js?v=1.2.8";
-import { listCharts, saveChart, getChart, removeChart, exportVault, importVault } from "./vault.js?v=1.2.8";
+import { NatalWheel, cssTint, clusterLegendMarks } from "./wheel.js?v=1.2.9";
+import { buildModel, createAtlas, el, fmtPos, fmtPosHouse, fmtDelta, fmtCoord, soloLabel } from "./atlas.js?v=1.2.9";
+import { castChart, parseBirthForm, rehouse, synastryHits } from "./cast.js?v=1.2.9";
+import { searchCities, ensureCities, findCityByTz, TIMEZONES } from "./cities.js?v=1.2.9";
+import { waitingChart } from "./ephemeris.js?v=1.2.9";
+import { listCharts, saveChart, getChart, removeChart, exportVault, importVault } from "./vault.js?v=1.2.9";
 import {
   natalPool,
   isoDate,
@@ -22,7 +22,7 @@ import {
   jupiterReturnChart,
   saturnReturnChart,
   solarReturnChart,
-} from "./time.js?v=1.2.8";
+} from "./time.js?v=1.2.9";
 import {
   scanExactHits,
   decorateHits,
@@ -33,9 +33,9 @@ import {
   ringDateAt,
   hitLabel,
   jewelKind,
-} from "./chronograph.js?v=1.2.8";
-import { chronographLede } from "./lexicon.js?v=1.2.8";
-import { downloadPlate, parseBirthHash, birthHash, chartToHashInput } from "./plate.js?v=1.2.8";
+} from "./chronograph.js?v=1.2.9";
+import { chronographLede } from "./lexicon.js?v=1.2.9";
+import { downloadPlate, parseBirthHash, birthHash, chartToHashInput } from "./plate.js?v=1.2.9";
 
 document.documentElement.classList.add("js");
 
@@ -828,8 +828,10 @@ function setPlaceActive(dom, index) {
   if (!buttons.length) return -1;
   const next = (index + buttons.length) % buttons.length;
   buttons.forEach((btn, i) => {
-    btn.classList.toggle("is-on", i === next);
-    if (i === next) {
+    const on = i === next;
+    btn.classList.toggle("is-on", on);
+    btn.setAttribute("aria-selected", on ? "true" : "false");
+    if (on) {
       btn.id = "place-opt-active";
       dom.place.setAttribute("aria-activedescendant", "place-opt-active");
       btn.scrollIntoView({ block: "nearest" });
@@ -854,6 +856,7 @@ async function renderPlaces(q, dom) {
   } catch {
     dom.placeList.hidden = false;
     dom.place.setAttribute("aria-expanded", "true");
+    dom.place.removeAttribute("aria-activedescendant");
     dom.placeList.replaceChildren(
       el("li", { class: "place-empty", text: "City list failed to load. Use coordinates below." }),
     );
@@ -865,6 +868,7 @@ async function renderPlaces(q, dom) {
   if (!hits.length) {
     dom.placeList.hidden = false;
     dom.place.setAttribute("aria-expanded", "true");
+    dom.place.removeAttribute("aria-activedescendant");
     dom.placeList.replaceChildren(
       el("li", { class: "place-empty", text: "No city match. Open coordinates below." }),
     );
@@ -879,6 +883,7 @@ async function renderPlaces(q, dom) {
           type: "button",
           role: "option",
           "data-place": "1",
+          "aria-selected": i === 0 ? "true" : "false",
           class: i === 0 ? "is-on" : false,
           id: i === 0 ? "place-opt-active" : null,
           onmousedown: (e) => e.preventDefault(),
@@ -1069,7 +1074,39 @@ function wireCast(dom) {
   dom.openCastMenu?.addEventListener("click", () => openCast(dom));
   dom.closeCast?.addEventListener("click", () => closeCast(dom));
   dom.cast.addEventListener("click", (e) => { if (e.target === dom.cast) closeCast(dom); });
+  const dialogFocusables = (root) => {
+    if (!root) return [];
+    return [...root.querySelectorAll("a[href], button, input, select, textarea, summary")].filter((el) => {
+      if (el.disabled || el.hidden || el.type === "hidden") return false;
+      if (el.closest("[hidden]")) return false;
+      const details = el.closest("details");
+      if (details && !details.open && el.tagName !== "SUMMARY") return false;
+      return true;
+    });
+  };
   document.addEventListener("keydown", (e) => {
+    const vaultOpen = !dom.vault.hidden;
+    const castOpen = document.body.classList.contains("cast-open");
+    if (e.key === "Tab" && (vaultOpen || castOpen)) {
+      const root = vaultOpen
+        ? dom.vault.querySelector(".vault-panel")
+        : dom.cast.querySelector(".cast-panel");
+      const items = dialogFocusables(root);
+      if (items.length) {
+        const first = items[0];
+        const last = items[items.length - 1];
+        const active = document.activeElement;
+        const inside = root.contains(active);
+        if (e.shiftKey && (!inside || active === first)) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (!inside || active === last)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+      return;
+    }
     if (e.key !== "Escape") return;
     if (!dom.vault.hidden) {
       e.preventDefault();
@@ -1125,17 +1162,25 @@ function wireCast(dom) {
     if (dom.place.contains(e.target) || dom.placeList.contains(e.target)) return;
     hidePlaceList(dom);
   });
-  dom.latVis?.addEventListener("input", () => {
-    document.getElementById("cast-lat").value = dom.latVis.value;
-    if (!document.getElementById("cast-place-full").value) {
-      document.getElementById("cast-place-full").value = "Custom coordinates";
-    }
-  });
-  dom.lonVis?.addEventListener("input", () => {
-    document.getElementById("cast-lon").value = dom.lonVis.value;
-  });
+  const noteCustomCoords = () => {
+    const lat = dom.latVis?.value ?? "";
+    const lon = dom.lonVis?.value ?? "";
+    document.getElementById("cast-lat").value = lat;
+    document.getElementById("cast-lon").value = lon;
+    document.getElementById("cast-place-full").value = "Custom coordinates";
+    const tz = dom.tzVis?.value || document.getElementById("cast-tz").value || "";
+    const latN = Number(lat);
+    const lonN = Number(lon);
+    const pair = Number.isFinite(latN) && Number.isFinite(lonN)
+      ? `${latN.toFixed(4)}, ${lonN.toFixed(4)}`
+      : "incomplete";
+    dom.coords.textContent = `Custom coordinates${tz ? ` · ${tz}` : ""} · ${pair}`;
+  };
+  dom.latVis?.addEventListener("input", noteCustomCoords);
+  dom.lonVis?.addEventListener("input", noteCustomCoords);
   dom.tzVis?.addEventListener("change", () => {
     document.getElementById("cast-tz").value = dom.tzVis.value;
+    if (document.getElementById("cast-place-full").value === "Custom coordinates") noteCustomCoords();
   });
   dom.unknown.addEventListener("change", () => {
     const off = dom.unknown.checked;
@@ -1190,6 +1235,9 @@ function wireCast(dom) {
     a.download = "natal-atlas-vault.json";
     a.click();
     URL.revokeObjectURL(a.href);
+  });
+  document.getElementById("vault-import-btn")?.addEventListener("click", () => {
+    dom.vaultImport?.click();
   });
   dom.vaultImport?.addEventListener("change", async () => {
     const file = dom.vaultImport.files?.[0];
