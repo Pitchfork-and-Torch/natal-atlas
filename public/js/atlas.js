@@ -1,8 +1,8 @@
 /* atlas.js - selection, inspector, pattern solos, keyboard.
    Builds the read model from a computed chart and binds it to the wheel and the dock. */
 
-import { NatalWheel, HARD, cssTint, norm } from "./wheel.js?v=1.2.9";
-import { aspectarianTable } from "./aspectarian.js?v=1.2.9";
+import { NatalWheel, HARD, cssTint, norm } from "./wheel.js?v=1.3.0";
+import { aspectarianTable, aspectarianLegend } from "./aspectarian.js?v=1.3.0";
 
 /* --------------------------------------------------------------- format */
 
@@ -159,7 +159,7 @@ export function el(tag, attrs = {}, ...children) {
     if (v == null || v === false) continue;
     if (k === "class") node.className = v;
     else if (k === "text") node.textContent = v;
-    else if (k === "style") node.setAttribute("style", v);
+    else if (k === "style") node.style.cssText = v;
     else if (k === "dataset") Object.assign(node.dataset, v);
     else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2), v);
     else node.setAttribute(k, v === true ? "" : String(v));
@@ -483,9 +483,9 @@ export function createAtlas({ model, dom, reducedMotion }) {
         el("button", { type: "button", class: "btn btn-ghost btn-small", onclick: () => clearSelection() }, "Clear ", el("kbd", { text: "Esc" })),
       ),
       soloNote
-        ? el("p", { class: "asp-note", style: "padding-left:0; margin-top: 0.75rem" },
+        ? el("p", { class: "asp-note is-solo" },
             `Solo on: ${soloNote.name}. `,
-            el("button", { type: "button", class: "asp-other", style: "color: var(--gold)", onclick: () => setSolo(null) }, "Clear solo"))
+            el("button", { type: "button", class: "asp-other link-gold", onclick: () => setSolo(null) }, "Clear solo"))
         : null,
       aspects.length
         ? el("section", { class: "reading-aspects" },
@@ -560,7 +560,7 @@ export function createAtlas({ model, dom, reducedMotion }) {
       el("ul", {}, hits.map((h) => {
         const t = tById.get(h.transit);
         return el("li", { class: "asp" + (h.type === "square" || h.type === "opposition" ? " is-hard" : "") },
-          el("div", { class: "asp-btn", style: "cursor: default" },
+          el("div", { class: "asp-btn is-static" },
             el("span", { class: "asp-mark", "aria-hidden": "true" }),
             el("span", {},
               el("span", { class: "asp-type", text: h.type }),
@@ -596,8 +596,8 @@ export function createAtlas({ model, dom, reducedMotion }) {
       .filter((a) => p.members.includes(a.a) && p.members.includes(a.b))
       .sort((x, y) => x.orb - y.orb);
     return el("article", { class: "reading reading-pattern" },
-      el("p", { class: "reading-pos mono", style: "margin-top: 0.75rem", text: `Pattern ${p.key} of ${model.patterns.length}, key ${p.key}` }),
-      el("h2", { class: "reading-name", style: "margin-top: 0.4rem", text: p.name }),
+      el("p", { class: "reading-pos mono", text: `Pattern ${p.key} of ${model.patterns.length}, key ${p.key}` }),
+      el("h2", { class: "reading-name", text: p.name }),
       p.headline ? el("h3", { class: "reading-headline", text: p.headline }) : null,
       p.body ? el("p", { class: "reading-body", text: p.body }) : null,
       el("ul", { class: "chips", "aria-label": "Members" },
@@ -627,7 +627,7 @@ export function createAtlas({ model, dom, reducedMotion }) {
     const A = model.byId.get(a.a);
     const B = model.byId.get(a.b);
     return el("li", { class: "asp" + (a.hard ? " is-hard" : "") + (a.type === "conjunction" ? " is-conj" : "") },
-      el("div", { class: "asp-btn", style: "cursor: default" },
+      el("div", { class: "asp-btn is-static" },
         el("span", { class: "asp-mark", "aria-hidden": "true" }),
         el("span", {},
           el("span", { class: "asp-other", text: A.name }),
@@ -656,7 +656,7 @@ export function createAtlas({ model, dom, reducedMotion }) {
         window.setTimeout(() => select(b, { focus: false }), 0);
       }, el),
       el("section", { class: "tally" },
-        el("h4", { class: "mono" }, `Elements, ${t.total} points`),
+        el("h3", { class: "mono" }, `Elements, ${t.total} points`),
         el("ul", {},
           Object.entries(t.elements).map(([k, n]) =>
             el("li", {},
@@ -668,13 +668,13 @@ export function createAtlas({ model, dom, reducedMotion }) {
         ),
       ),
       el("section", { class: "tally" },
-        el("h4", { class: "mono" }, "Modalities"),
+        el("h3", { class: "mono" }, "Modalities"),
         el("p", { class: "tally-line" },
           Object.entries(t.modalities).map(([k, n]) => el("span", {}, el("b", { text: String(n) }), ` ${k}`)),
         ),
       ),
       el("section", { class: "tally" },
-        el("h4", { class: "mono" }, "Frame"),
+        el("h3", { class: "mono" }, "Frame"),
         el("dl", { class: "facts" },
           asc ? [el("dt", { text: "Rising" }), el("dd", { text: fmtPos(asc) })] : null,
           mc ? [el("dt", { text: "Midheaven" }), el("dd", { text: fmtPos(mc) })] : null,
@@ -831,7 +831,7 @@ export function createAtlas({ model, dom, reducedMotion }) {
       plate.append(aspectarianTable(model, (a) => {
         setSolo(null);
         select(a, { focus: false });
-      }, el));
+      }, el), aspectarianLegend(el));
     }
   }
 

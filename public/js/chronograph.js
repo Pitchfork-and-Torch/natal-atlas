@@ -1,8 +1,8 @@
 /* Exact-hit engine and chapter-ring for the Now chronograph. */
 
-import { PLANET_META, lonParts, chironLon, meanNorthNode, geoEclipticLon } from "./ephemeris.js?v=1.2.9";
+import { PLANET_META, lonParts, chironLon, meanNorthNode, geoEclipticLon } from "./ephemeris.js?v=1.3.0";
 import { Body } from "../vendor/astronomy-engine.js";
-import { transitsToNatal } from "./cast.js?v=1.2.9";
+import { transitsToNatal } from "./cast.js?v=1.3.0";
 import {
   natalPool,
   wrap180,
@@ -12,7 +12,7 @@ import {
   progressedInstant,
   bisectZero,
   bodyGetter,
-} from "./time.js?v=1.2.9";
+} from "./time.js?v=1.3.0";
 
 const DAY = 86400000;
 

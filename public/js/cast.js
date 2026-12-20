@@ -16,7 +16,7 @@ import {
   sep,
   norm,
   chironLon,
-} from "./ephemeris.js?v=1.2.9";
+} from "./ephemeris.js?v=1.3.0";
 import {
   bodyHeadline,
   bodyReading,
@@ -31,7 +31,7 @@ import {
   themeTwoLights,
   themeVocation,
   themeUnknownTime,
-} from "./lexicon.js?v=1.2.9";
+} from "./lexicon.js?v=1.3.0";
 
 export const ASPECT_DEFS = [
   { type: "conjunction", angle: 0, orb: 8 },
