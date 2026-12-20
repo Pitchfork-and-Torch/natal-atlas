@@ -49,6 +49,8 @@ CSS tokens from premium-ui-motion. GPU only (transform/opacity/filter). Waiting 
 - After a chart: magazine chapters (cluster only if a stellium exists).
 - Inspector dock (right on desktop, sheet on mobile).
 - Keyboard: tab through planets, arrows around the wheel, Esc clears, 1-4 solo patterns.
+- Phones: the bar keeps the mark, Cast, and Menu. Chapters and Vault live in the menu.
+- Unknown addresses get `404.html`: the same plate, a small engraved wheel, two ways home.
 
 ## Stack
 
@@ -56,7 +58,7 @@ Static files in `public/`. No React, no bundler. Vanilla HTML + CSS + JS modules
 
 ## A11y
 
-Skip link. Landmarks. Focus ring gold on ink. 44px targets. `aria-live="polite"` on the inspector. Canvas `role="img"` with a text alternative. Contrast on glass via scrim. `prefers-reduced-transparency` solids.
+Skip link. Landmarks. Focus ring gold on ink. 44px targets. `aria-live="polite"` on the inspector. Canvas `role="img"` with a text alternative. Contrast on glass via scrim. `prefers-reduced-transparency` solids. `forced-colors` keeps borders and pressed states. Dialogs make the page behind them inert and hand focus back on close.
 
 ## Chronograph
 

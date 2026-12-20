@@ -29,6 +29,18 @@ python -m http.server 8768 --directory public
 
 Then open http://127.0.0.1:8768/
 
+A share link (`#c=...`) recasts a chart from the address bar. `#cast` opens the cast form.
+
+## Site files
+
+- `public/_headers`: security headers, content security policy, and cache rules for Cloudflare Pages. Each header is set by one rule per path.
+- `public/404.html`: the page for unknown addresses. With it in place, unknown addresses return a real 404.
+- `public/site.webmanifest` and the icon family. Redraw the icons from the favicon geometry:
+
+```bash
+python scripts/render_icons.py
+```
+
 ## Tests
 
 ```bash
@@ -37,7 +49,10 @@ node scripts/test_wheel.mjs
 node scripts/test_vault.mjs
 node scripts/test_cities.mjs
 node scripts/test_plate.mjs
+node scripts/test_site.mjs
 ```
+
+`test_site.mjs` checks the published tree: every asset a page references exists, version strings agree, the structured data matches the visible questions, the manifest and icons are complete, and the response headers in `public/_headers` keep the content security policy intact.
 
 ## Source
 
