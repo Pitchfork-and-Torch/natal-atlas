@@ -22,11 +22,16 @@ export function parseBirthHash(hash) {
   const raw = String(hash || "").replace(/^#/, "");
   if (!raw.startsWith("c=")) return null;
   const p = new URLSearchParams(raw.slice(2));
-  const y = Number(p.get("y"));
-  const m = Number(p.get("m"));
-  const d = Number(p.get("d"));
-  const lat = Number(p.get("lat"));
-  const lon = Number(p.get("lon"));
+  // A missing or blank field is unreadable, not zero.
+  const num = (key) => {
+    const value = (p.get(key) ?? "").trim();
+    return value === "" ? NaN : Number(value);
+  };
+  const y = num("y");
+  const m = num("m");
+  const d = num("d");
+  const lat = num("lat");
+  const lon = num("lon");
   if (![y, m, d, lat, lon].every(Number.isFinite)) return null;
   return {
     name: p.get("n") || "Untitled",
