@@ -74,7 +74,7 @@ export const PLANET = {
 };
 
 export const SIGN = {
-  Aries: { core: "first-mover fire", gift: "start without a committee", trap: "burning the map before the road exists" },
+  Aries: { core: "first-mover fire", gift: "starting without a committee", trap: "burning the map before the road exists" },
   Taurus: { core: "slow earth and appetite", gift: "making a thing that stays", trap: "refusing to move after the ground has" },
   Gemini: { core: "twin air, quick mind", gift: "connecting what others leave unlinked", trap: "talking the work away" },
   Cancer: { core: "tidal water, the house inside", gift: "protecting what is tender", trap: "armor that becomes a moat" },
@@ -125,8 +125,8 @@ export function bodyHeadline(id, sign, house) {
   const p = PLANET[id];
   const s = SIGN[sign];
   if (!p || !s) return `${id} in ${sign}`;
-  if (id === "asc") return `The mask that ${s.gift.charAt(0).toLowerCase()}${s.gift.slice(1)}`;
-  if (id === "mc") return `A public life that would rather ${s.gift.charAt(0).toLowerCase()}${s.gift.slice(1)}`;
+  if (id === "asc") return `The door opens on ${s.gift.charAt(0).toLowerCase()}${s.gift.slice(1)}`;
+  if (id === "mc") return `A public life built on ${s.gift.charAt(0).toLowerCase()}${s.gift.slice(1)}`;
   if (id === "sun") return `${s.core.charAt(0).toUpperCase()}${s.core.slice(1)} at the center`;
   if (id === "moon") return `Feelings that prefer ${s.gift.charAt(0).toLowerCase()}${s.gift.slice(1)}`;
   return `${p.name} in ${sign}, ${ordinal(house)} house`;
@@ -175,7 +175,7 @@ export function tsquareCopy(apexName, others) {
 
 export function grandTrineCopy(element, names) {
   return {
-    headline: `A ${element} grand trine`,
+    headline: `${/^[aeiou]/i.test(element) ? "An" : "A"} ${element} grand trine`,
     body: `${names.join(", ")} close a circuit in ${element}. Talent is easy. The leak is skipping the unglamorous middle of a project.`,
   };
 }
@@ -232,7 +232,7 @@ export function themeVocation(mcSign) {
   return {
     id: "vocation",
     title: `The ${mcSign} skyline`,
-    body: `The midheaven in ${mcSign} wants a public life that ${s.gift.charAt(0).toLowerCase()}${s.gift.slice(1)}. The atlas is not a horoscope for fitting in. It is a map for how the roof of the life wants to be built.`,
+    body: `The midheaven in ${mcSign} wants a public life built on ${s.gift.charAt(0).toLowerCase()}${s.gift.slice(1)}. The atlas is not a horoscope for fitting in. It is a map for how the roof of the life wants to be built.`,
   };
 }
 

@@ -1,11 +1,11 @@
 /* boot.js - empty wheel until a chart is cast. */
 
-import { NatalWheel, cssTint, clusterLegendMarks } from "./wheel.js?v=1.2.9";
-import { buildModel, createAtlas, el, fmtPos, fmtPosHouse, fmtDelta, fmtCoord, soloLabel } from "./atlas.js?v=1.2.9";
-import { castChart, parseBirthForm, rehouse, synastryHits } from "./cast.js?v=1.2.9";
-import { searchCities, ensureCities, findCityByTz, TIMEZONES } from "./cities.js?v=1.2.9";
-import { waitingChart } from "./ephemeris.js?v=1.2.9";
-import { listCharts, saveChart, getChart, removeChart, exportVault, importVault } from "./vault.js?v=1.2.9";
+import { NatalWheel, cssTint, clusterLegendMarks } from "./wheel.js?v=1.3.0";
+import { buildModel, createAtlas, el, fmtPos, fmtPosHouse, fmtDelta, fmtCoord, soloLabel } from "./atlas.js?v=1.3.0";
+import { castChart, parseBirthForm, rehouse, synastryHits } from "./cast.js?v=1.3.0";
+import { searchCities, ensureCities, findCityByTz, TIMEZONES } from "./cities.js?v=1.3.0";
+import { waitingChart } from "./ephemeris.js?v=1.3.0";
+import { listCharts, saveChart, getChart, removeChart, exportVault, importVault } from "./vault.js?v=1.3.0";
 import {
   natalPool,
   isoDate,
@@ -22,7 +22,7 @@ import {
   jupiterReturnChart,
   saturnReturnChart,
   solarReturnChart,
-} from "./time.js?v=1.2.9";
+} from "./time.js?v=1.3.0";
 import {
   scanExactHits,
   decorateHits,
@@ -33,11 +33,13 @@ import {
   ringDateAt,
   hitLabel,
   jewelKind,
-} from "./chronograph.js?v=1.2.9";
-import { chronographLede } from "./lexicon.js?v=1.2.9";
-import { downloadPlate, parseBirthHash, birthHash, chartToHashInput } from "./plate.js?v=1.2.9";
+} from "./chronograph.js?v=1.3.0";
+import { chronographLede } from "./lexicon.js?v=1.3.0";
+import { downloadPlate, parseBirthHash, birthHash, chartToHashInput } from "./plate.js?v=1.3.0";
 
 document.documentElement.classList.add("js");
+
+const HOME_TITLE = document.title;
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -87,6 +89,7 @@ function grab() {
     vault: $("vault"),
     vaultList: $("vault-list"),
     openVault: $("open-vault"),
+    openVaultMenu: $("open-vault-menu"),
     closeVault: $("close-vault"),
     vaultSave: $("vault-save"),
     vaultExport: $("vault-export"),
@@ -169,7 +172,7 @@ function bindSlots(chart, model) {
     const value = resolve(node.dataset.slot);
     if (value != null) node.textContent = String(value);
   }
-  document.title = chart.meta.waiting ? "Natal Atlas" : chart.meta.title;
+  document.title = chart.meta.waiting ? HOME_TITLE : `${chart.meta.title}. Natal Atlas.`;
   const ident = (model.themes || []).find((t) => t.id === "sunrise" || t.id === "night" || t.id === "unknown-time") || model.themes[0];
   const it = document.getElementById("identity-title");
   const il = document.getElementById("identity-lede");
@@ -234,7 +237,7 @@ function markLabel(body) {
   const glyph = el("span", { class: "glyph" + (body.isAngle ? " is-text" : ""), "aria-hidden": "true", text: body.isAngle ? body.short : body.glyph });
   const name = el("span", { class: "name", text: body.name });
   const deg = el("span", { class: "deg mono", text: body.degLabel });
-  return el("span", { class: "mark-label" }, glyph, name, deg);
+  return el("span", { class: "mark-label" }, glyph, " ", name, " ", deg);
 }
 
 function showClusterNav(on) {
@@ -298,7 +301,7 @@ function fillStrip(model, dom) {
         class: "mark",
         dataset: { select: m.id, side: i % 2 === 0 ? "up" : "down" },
         style: `--x: ${legend.xs[i].toFixed(2)}%; --tint: ${cssTint(m.id)}`,
-        "aria-label": `${m.name}, ${fmtPos(m)}`,
+        "aria-label": `${m.isAngle ? `${m.short} ` : ""}${m.name} ${fmtPos(m)}`,
       }, el("span", { class: "mark-dot", "aria-hidden": "true" }), markLabel(m)),
     ),
   );
@@ -326,11 +329,13 @@ function fillRail(model, dom) {
         class: "rail-mark",
         dataset: { select: b.id },
         style: `--y: ${y.toFixed(2)}%; --tint: ${cssTint(b.id)}`,
-        "aria-label": `${b.name}, ${fmtPos(b)}`,
+        "aria-label": `${b.isAngle ? `${b.short} ` : ""}${b.name} ${fmtPos(b)}`,
       },
         el("span", { class: "mark-dot", "aria-hidden": "true" }),
         el("span", { class: "glyph" + (b.isAngle ? " is-text" : ""), "aria-hidden": "true", text: b.isAngle ? b.short : b.glyph }),
+        " ",
         el("span", { class: "name", text: b.name }),
+        " ",
         el("span", { class: "mono", text: b.degLabel }),
       );
     });
@@ -410,15 +415,15 @@ function fillElements(model, dom) {
   const t = model.tally?.elements || { fire: 0, earth: 0, air: 0, water: 0 };
   const max = Math.max(1, t.fire, t.earth, t.air, t.water);
   const o = (n) => (0.16 + 0.84 * (n / max)).toFixed(2);
-  host.innerHTML = `<svg viewBox="0 0 200 200" role="img" aria-label="Fire ${t.fire}, earth ${t.earth}, air ${t.air}, water ${t.water}">
+  host.innerHTML = `<svg viewBox="-70 0 340 200" role="img" aria-label="Fire ${t.fire}, earth ${t.earth}, air ${t.air}, water ${t.water}">
     <polygon points="100,20 100,100 180,100" fill="oklch(0.78 0.12 80 / ${o(t.fire)})"></polygon>
     <polygon points="180,100 100,100 100,180" fill="oklch(0.72 0.03 240 / ${o(t.air)})"></polygon>
     <polygon points="100,180 100,100 20,100" fill="oklch(0.45 0.11 22 / ${o(t.water)})"></polygon>
     <polygon points="20,100 100,100 100,20" fill="oklch(0.72 0.03 80 / ${o(t.earth)})"></polygon>
-    <text x="100" y="16" text-anchor="middle" fill="oklch(0.93 0.02 85 / 0.7)" font-size="11" letter-spacing="1">FIRE ${t.fire}</text>
-    <text x="188" y="104" text-anchor="start" fill="oklch(0.93 0.02 85 / 0.7)" font-size="11" letter-spacing="1">AIR ${t.air}</text>
-    <text x="100" y="196" text-anchor="middle" fill="oklch(0.93 0.02 85 / 0.7)" font-size="11" letter-spacing="1">WATER ${t.water}</text>
-    <text x="12" y="104" text-anchor="end" fill="oklch(0.93 0.02 85 / 0.7)" font-size="11" letter-spacing="1">EARTH ${t.earth}</text>
+    <text x="100" y="16" text-anchor="middle">FIRE ${t.fire}</text>
+    <text x="188" y="104" text-anchor="start">AIR ${t.air}</text>
+    <text x="100" y="196" text-anchor="middle">WATER ${t.water}</text>
+    <text x="12" y="104" text-anchor="end">EARTH ${t.earth}</text>
   </svg>`;
 }
 
@@ -471,23 +476,30 @@ function fillTransits(model, dom) {
   const rows = list.slice(0, 24).map((h) => {
     const names = hitLabel(h);
     const jewel = jewelKind(h);
-    return el("li", { class: "transit-row" + (jewel === "hard" ? " is-hard" : "") },
+    const phase = `${h.phase || "exact"}${h.station ? " station" : ""}`;
+    const spoken = `${names.t} ${names.type} ${names.n}, ${phase}`;
+    const body = (glyph, name) => el("strong", {},
+      glyph ? el("span", { class: "glyph", "aria-hidden": "true", text: glyph }) : null,
+      name,
+    );
+    return el("li", { class: "transit-row" + (jewel === "hard" ? " is-hard" : "") + (jewel === "station" ? " is-station" : "") },
       el("button", {
         type: "button",
         class: "asp-btn",
-        style: "width:100%; text-align:left",
         onclick: () => {
           applyTransitDate(h.date, dom, { fromHit: true });
           session.atlas?.selectHit?.(h);
-          if (dom.chronoHitLive) {
-            dom.chronoHitLive.textContent = `${names.tg} ${names.type} ${names.ng}, ${h.phase || "exact"}`;
-          }
+          if (dom.chronoHitLive) dom.chronoHitLive.textContent = spoken;
         },
       },
-        el("span", { class: "mono", text: civilLabel(h.date) }),
-        el("strong", { text: ` ${names.tg} ${names.ng}` }),
-        el("span", { text: ` ${h.type}` }),
-        el("span", { class: "mono", text: ` ${h.orb}\u00B0 ${h.phase || "exact"}${h.station ? " station" : ""}` }),
+        el("span", { class: "transit-date mono", text: civilLabel(h.date) }),
+        el("span", { class: "transit-pair" },
+          el("span", { class: "asp-mark", "aria-hidden": "true" }),
+          body(names.tg, names.t),
+          el("span", { class: "asp-type", text: names.type }),
+          body(names.ng, names.n),
+        ),
+        el("span", { class: "transit-orb mono", text: `${h.orb}\u00B0 ${phase}` }),
       ),
       h.kind === "return"
         ? el("button", {
@@ -516,8 +528,22 @@ function wireNav(dom) {
   update();
   const menu = dom.nav.querySelector(".nav-menu");
   if (menu) {
+    const summary = menu.querySelector("summary");
     menu.querySelector(".nav-menu-list")?.addEventListener("click", (e) => {
       if (e.target.closest("a, button")) menu.open = false;
+    });
+    menu.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !menu.open) return;
+      e.preventDefault();
+      e.stopPropagation();
+      menu.open = false;
+      summary?.focus();
+    });
+    document.addEventListener("pointerdown", (e) => {
+      if (menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+    menu.addEventListener("focusout", (e) => {
+      if (menu.open && e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
     });
   }
 }
@@ -542,9 +568,9 @@ function wireReveals() {
   nodes.forEach((n) => io.observe(n));
 }
 
-function fail(dom, err) {
+function fail(dom, err, message) {
   console.error(err);
-  dom.status.textContent = "The atlas could not start. Enable JavaScript and reload.";
+  if (dom?.status) dom.status.textContent = message || "The atlas could not start. Reload the page to try again.";
   document.body.classList.remove("is-loading");
 }
 
@@ -629,6 +655,7 @@ function setPlay(on, dom) {
     dom.chronoPlay.setAttribute("aria-pressed", String(c.playing));
     dom.chronoPlay.textContent = c.playing ? "Pause" : "Play";
   }
+  if (dom.chronoDate) dom.chronoDate.setAttribute("aria-live", c.playing ? "off" : "polite");
   window.clearInterval(playTimer);
   if (c.playing) playTimer = window.setInterval(() => wind(1, dom), 80);
 }
@@ -683,6 +710,7 @@ function openReturnAsPlate(hit, dom) {
 
 function paint(chart, dom) {
   const run = () => {
+    if (dom.status) dom.status.textContent = "";
     document.body.classList.toggle("is-waiting", Boolean(chart.meta.waiting));
     const model = buildModel(chart);
     bindSlots(chart, model);
@@ -752,6 +780,15 @@ function setDialogExpanded(id, open) {
   document.querySelectorAll(`[aria-controls="${id}"]`).forEach((btn) => {
     btn.setAttribute("aria-expanded", String(open));
   });
+  const page = document.querySelector(".page");
+  if (page) page.inert = Boolean(open) || document.body.classList.contains("cast-open") || document.body.classList.contains("vault-open");
+}
+
+function visible(node) {
+  if (!node || !node.isConnected) return false;
+  // A control inside a closed menu still has layout boxes, so ask the browser directly when it can answer.
+  if (typeof node.checkVisibility === "function") return node.checkVisibility({ visibilityProperty: true });
+  return node.getClientRects().length > 0;
 }
 
 let castOpener = null;
@@ -773,11 +810,12 @@ function closeCast(dom) {
   setDialogExpanded("cast", false);
   const back = castOpener;
   castOpener = null;
-  if (back && back.isConnected && !dom.cast.contains(back)) {
+  if (visible(back) && !dom.cast.contains(back)) {
     back.focus();
     return;
   }
-  document.getElementById("open-cast")?.focus();
+  const fallback = [dom.openCast, dom.nav.querySelector(".nav-menu-btn")].find(visible);
+  fallback?.focus();
 }
 
 function fillTimezones(dom) {
@@ -961,8 +999,14 @@ function renderVaultList(dom) {
             }
           } }, "Outer ring"),
           el("button", { type: "button", class: "btn btn-ghost btn-small", "aria-label": `Forget ${row.name}`, onclick: () => {
-            removeChart(row.id);
-            renderVaultList(dom);
+            try {
+              removeChart(row.id);
+              renderVaultList(dom);
+              dom.closeVault?.focus();
+            } catch (err) {
+              renderVaultList(dom);
+              dom.vaultList.prepend(el("li", { class: "cast-error", role: "alert", text: "This browser would not update the vault." }));
+            }
           } }, "Forget"),
         ),
       ),
@@ -970,7 +1014,11 @@ function renderVaultList(dom) {
   );
 }
 
+let vaultOpener = null;
+
 function openVault(dom) {
+  const opener = document.activeElement;
+  if (dom.vault.hidden && opener instanceof HTMLElement) vaultOpener = opener;
   renderVaultList(dom);
   dom.vault.hidden = false;
   document.body.classList.add("vault-open");
@@ -982,7 +1030,11 @@ function closeVault(dom) {
   dom.vault.hidden = true;
   document.body.classList.remove("vault-open");
   setDialogExpanded("vault", false);
-  document.getElementById("open-vault")?.focus();
+  const back = vaultOpener;
+  vaultOpener = null;
+  const target = [back, dom.openVault, dom.nav.querySelector(".nav-menu-btn")]
+    .find((node) => visible(node) && !dom.vault.contains(node));
+  target?.focus();
 }
 
 function wireCast(dom) {
@@ -1053,6 +1105,8 @@ function wireCast(dom) {
       dom.error.textContent = "This browser will not share a location.";
       return;
     }
+    dom.error.hidden = true;
+    dom.coords.textContent = "Finding this location.";
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
@@ -1063,9 +1117,12 @@ function wireCast(dom) {
           tz,
         }, dom);
       },
-      () => {
+      (err) => {
+        dom.coords.textContent = "Type a city, or open coordinates.";
         dom.error.hidden = false;
-        dom.error.textContent = "Location was denied. Pick a city instead.";
+        dom.error.textContent = err?.code === 1
+          ? "Location was denied. Pick a city instead."
+          : "Location is not available right now. Pick a city instead.";
       },
       { enableHighAccuracy: false, timeout: 8000 },
     );
@@ -1195,10 +1252,14 @@ function wireCast(dom) {
     syncHiddenCoords(dom);
     try {
       const input = parseBirthForm(dom.castForm);
+      if (!input.name) {
+        dom.castForm.elements.name.focus();
+        throw new Error("Give the chart a name.");
+      }
       if (!Number.isFinite(input.lat) || !Number.isFinite(input.lon)) {
+        dom.place.focus();
         throw new Error("Pick a city, or enter latitude and longitude.");
       }
-      if (!input.name) throw new Error("Give the chart a name.");
       if (!input.place) input.place = `${input.lat.toFixed(4)}, ${input.lon.toFixed(4)}`;
       const chart = castChart(input);
       paint(chart, dom);
@@ -1218,6 +1279,7 @@ function wireCast(dom) {
 
   dom.openVault?.addEventListener("click", () => openVault(dom));
   dom.closeVault?.addEventListener("click", () => closeVault(dom));
+  dom.openVaultMenu?.addEventListener("click", () => openVault(dom));
   dom.vault?.addEventListener("click", (e) => { if (e.target === dom.vault) closeVault(dom); });
   dom.vaultSave?.addEventListener("click", () => {
     try {
@@ -1225,7 +1287,10 @@ function wireCast(dom) {
       renderVaultList(dom);
     } catch (err) {
       renderVaultList(dom);
-      dom.vaultList.prepend(el("li", { class: "cast-error", text: err.message || String(err) }));
+      const text = err?.name === "QuotaExceededError" || err?.name === "SecurityError"
+        ? "This browser would not store the chart. Export JSON to keep a copy."
+        : err.message || String(err);
+      dom.vaultList.prepend(el("li", { class: "cast-error", role: "alert", text }));
     }
   });
   dom.vaultExport?.addEventListener("click", () => {
@@ -1247,7 +1312,8 @@ function wireCast(dom) {
       renderVaultList(dom);
     } catch (err) {
       renderVaultList(dom);
-      dom.vaultList.prepend(el("li", { class: "cast-error", text: err.message || String(err) }));
+      const text = err instanceof SyntaxError ? "That file is not a vault." : err.message || String(err);
+      dom.vaultList.prepend(el("li", { class: "cast-error", role: "alert", text }));
     }
     dom.vaultImport.value = "";
   });
@@ -1405,25 +1471,48 @@ async function main() {
   wireTime(dom);
   const vid = dom.plateVideo;
   const plate = document.querySelector(".plate");
-  if (vid && !reducedMotion) {
+  const link = navigator.connection;
+  const frugal = Boolean(link && (link.saveData || /(^|-)2g$/.test(link.effectiveType || "")));
+  if (vid && !reducedMotion && !frugal) {
     vid.src = "./assets/hero-loop.mp4";
     vid.addEventListener("canplay", () => {
       plate?.classList.add("has-video");
       vid.play().catch(() => {});
     }, { once: true });
+    vid.addEventListener("error", () => plate?.classList.remove("has-video"));
+    document.addEventListener("visibilitychange", () => {
+      if (!plate?.classList.contains("has-video")) return;
+      if (document.hidden) vid.pause();
+      else vid.play().catch(() => {});
+    });
   }
 
   document.body.classList.remove("is-loading");
-  if (window.location.hash === "#cast") openCast(dom);
-  const hashed = parseBirthHash(window.location.hash);
-  if (hashed) {
-    try {
-      const chart = castChart(hashed);
-      paint(chart, dom);
-    } catch (err) {
-      fail(dom, err);
+  const readHash = () => {
+    const hash = window.location.hash;
+    if (hash === "#cast") {
+      // Drop the fragment so a reload does not reopen the form, then focus once the browser has settled on the page.
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      openCast(dom);
+      window.setTimeout(() => {
+        if (document.body.classList.contains("cast-open")) document.getElementById("cast-name")?.focus();
+      }, 60);
+      return;
     }
-  }
+    if (!hash.startsWith("#c=")) return;
+    try {
+      const hashed = parseBirthHash(hash);
+      if (!hashed) throw new Error("Unreadable chart link.");
+      paint(castChart(hashed), dom);
+      if (document.body.classList.contains("cast-open")) closeCast(dom);
+    } catch {
+      dom.error.hidden = true;
+      paint(waitingChart(), dom);
+      dom.status.textContent = "That shared chart link could not be read. Cast the chart again.";
+    }
+  };
+  readHash();
+  window.addEventListener("hashchange", readHash);
 }
 
-main();
+main().catch((err) => fail({ status: document.getElementById("status") }, err));

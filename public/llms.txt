@@ -2,7 +2,7 @@
 
 > Cast a natal chart in the browser. Tropical wheel, houses, transits, and synastry. Nothing is uploaded.
 
-- Version: 1.2.9 Chronograph
+- Version: 1.3.0 Chronograph
 - License: MIT
 - Code: https://github.com/Pitchfork-and-Torch/natal-atlas
 - Site: https://astrochart.jonbailey.xyz/
@@ -30,4 +30,4 @@ A: Yes. Save a chart in the Vault and choose Outer ring, or set the wheel to Thi
 
 Jon Bailey hub: https://jonbailey.xyz/
 
-Last reviewed: 2026-12-10
+Last reviewed: 2026-12-20

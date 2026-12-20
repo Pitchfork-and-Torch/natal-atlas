@@ -3,23 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Natal Atlas</title>
+  <title>Natal Atlas. Cast a natal chart in the browser.</title>
   <meta name="description" content="Cast a natal chart in the browser. Tropical wheel, houses, transits, and synastry. Nothing is uploaded.">
-  <link rel="canonical" href="https://astrochart.jonbailey.xyz/">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=1.2.9">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=1.2.9" sizes="180x180">
-  <link rel="apple-touch-icon" href="./icon-512.png?v=1.2.9" sizes="512x512">
-  <link rel="alternate" type="text/plain" href="https://astrochart.jonbailey.xyz/llms.txt">
+  <meta name="author" content="Jon Bailey">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="application-name" content="Natal Atlas">
+  <meta name="apple-mobile-web-app-title" content="Natal Atlas">
+  <meta name="format-detection" content="telephone=no">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#171512">
+  <link rel="canonical" href="https://astrochart.jonbailey.xyz/">
+  <link rel="icon" href="./favicon.ico" sizes="32x32">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=1.3.0" sizes="180x180">
+  <link rel="manifest" href="./site.webmanifest">
+  <link rel="alternate" type="text/plain" href="https://astrochart.jonbailey.xyz/llms.txt">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Natal Atlas">
   <meta property="og:url" content="https://astrochart.jonbailey.xyz/">
   <meta property="og:title" content="Natal Atlas">
   <meta property="og:description" content="Cast a natal chart in the browser. Tropical wheel, houses, transits, and synastry. Nothing is uploaded.">
-  <meta property="og:image" content="https://astrochart.jonbailey.xyz/og.jpg?v=1.2.9">
-  <meta property="og:image:secure_url" content="https://astrochart.jonbailey.xyz/og.jpg?v=1.2.9">
+  <meta property="og:image" content="https://astrochart.jonbailey.xyz/og.jpg?v=1.3.0">
+  <meta property="og:image:secure_url" content="https://astrochart.jonbailey.xyz/og.jpg?v=1.3.0">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -30,18 +35,17 @@
   <meta name="twitter:creator" content="@suddenlyjon">
   <meta name="twitter:title" content="Natal Atlas">
   <meta name="twitter:description" content="Cast a natal chart in the browser. Tropical wheel, houses, transits, and synastry. Nothing is uploaded.">
-  <meta name="twitter:image" content="https://astrochart.jonbailey.xyz/og.jpg?v=1.2.9">
+  <meta name="twitter:image" content="https://astrochart.jonbailey.xyz/og.jpg?v=1.3.0">
   <meta name="twitter:image:alt" content="Natal Atlas. Cast a nativity in the browser.">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Natal Atlas","url":"https://astrochart.jonbailey.xyz/","description":"Cast a natal chart in the browser. Tropical wheel, houses, transits, and synastry. Nothing is uploaded.","applicationCategory":"LifestyleApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"softwareVersion":"1.2.9"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://astrochart.jonbailey.xyz/#app","name":"Natal Atlas","url":"https://astrochart.jonbailey.xyz/","description":"Cast a natal chart in the browser. Tropical wheel, houses, transits, and synastry. Nothing is uploaded.","applicationCategory":"LifestyleApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","softwareVersion":"1.3.0","isAccessibleForFree":true,"license":"https://github.com/Pitchfork-and-Torch/natal-atlas/blob/main/LICENSE","image":"https://astrochart.jonbailey.xyz/og.jpg?v=1.3.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Jon Bailey","url":"https://jonbailey.xyz/"},"isPartOf":{"@type":"WebSite","name":"Jon Bailey","url":"https://jonbailey.xyz/"}},{"@type":"FAQPage","@id":"https://astrochart.jonbailey.xyz/#faq","mainEntity":[{"@type":"Question","name":"Does birth data leave this device?","acceptedAnswer":{"@type":"Answer","text":"No. Cast, vault, and overlays run in the browser. Nothing is uploaded."}},{"@type":"Question","name":"Which zodiac and houses?","acceptedAnswer":{"@type":"Answer","text":"Tropical apparent geocentric. Porphyry by default, or whole sign or equal. Solar chart if the birth time is unknown."}},{"@type":"Question","name":"Can two charts share a wheel?","acceptedAnswer":{"@type":"Answer","text":"Yes. Save a chart in the Vault and set it as the outer ring. Rings are mutually exclusive: transits, progressed, or vault."}},{"@type":"Question","name":"How do I wind time?","acceptedAnswer":{"@type":"Answer","text":"After a cast, the chronograph under the wheel winds Hour, Day, Month, Year, or Decade. Arrow keys step. Space plays. Nothing is uploaded."}},{"@type":"Question","name":"What is the chronograph?","acceptedAnswer":{"@type":"Answer","text":"After you cast, chapter 06 winds Hour, Day, Month, Year, or Decade. Exact transit hits appear as jewels. Solar, lunar, Jupiter, and Saturn returns are first-class jumps. Nothing is uploaded."}},{"@type":"Question","name":"How do I set the birth place?","acceptedAnswer":{"@type":"Answer","text":"Type a city name. Matching cities appear as you type. You can also enter latitude, longitude, and timezone, or use this location."}}]}]}</script>
   <link rel="preload" href="./fonts/fontshare/clash-display/woff2/ClashDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/fontshare/clash-display/woff2/ClashDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/fontshare/satoshi/woff2/Satoshi-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/fontshare/satoshi/woff2/Satoshi-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./fonts/fontshare/fonts.css">
   <link rel="stylesheet" href="./fonts/fontshare/tokens.css">
-  <link rel="stylesheet" href="./css/atlas.css?v=1.2.9">
-  <script type="module" src="./js/seo.js"></script>
-  <script type="module" src="./js/boot.js?v=1.2.9"></script>
+  <link rel="stylesheet" href="./css/atlas.css?v=1.3.0">
+  <script type="module" src="./js/boot.js?v=1.3.0"></script>
 </head>
 <body class="is-loading is-waiting">
   <a class="skip" href="#stage">Skip to the wheel</a>
@@ -55,15 +59,17 @@
   </div>
 
   <div class="page">
-    <main id="main" class="column">
+    <div class="column">
 
       <header class="nav" id="nav">
         <div class="brand-island">
           <a class="x-follow" href="https://x.com/suddenlyjon" target="_blank" rel="noopener noreferrer" aria-label="Follow @suddenlyjon on X" title="Follow @suddenlyjon on X">
-            <span class="x-follow-mark" aria-hidden="true">
-              <svg viewBox="0 0 16 16" width="11" height="11" focusable="false"><path fill="currentColor" d="M12.6.75h2.45l-5.35 6.11L16 15.25h-4.94L7.46 10.1 3.1 15.25H.64l5.72-6.54L0 .75h5.06l3.5 4.63L12.6.75Zm-.86 13.07h1.36L4.34 2.13H2.88l8.86 11.69Z"></path></svg>
+            <span class="x-follow-pill">
+              <span class="x-follow-mark" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="11" height="11" focusable="false"><path fill="currentColor" d="M12.6.75h2.45l-5.35 6.11L16 15.25h-4.94L7.46 10.1 3.1 15.25H.64l5.72-6.54L0 .75h5.06l3.5 4.63L12.6.75Zm-.86 13.07h1.36L4.34 2.13H2.88l8.86 11.69Z"></path></svg>
+              </span>
+              <span class="x-follow-handle">@suddenlyjon</span>
             </span>
-            <span class="x-follow-handle">@suddenlyjon</span>
           </a>
           <a class="nav-mark" href="#top">
             <span class="nav-title">Natal Atlas</span>
@@ -87,20 +93,22 @@
           <button type="button" class="nav-ghost" id="open-vault" aria-haspopup="dialog" aria-controls="vault" aria-expanded="false">Vault</button>
           <button type="button" class="nav-cast" id="open-cast" aria-haspopup="dialog" aria-controls="cast" aria-expanded="false">Cast</button>
           <details class="nav-menu">
-            <summary class="nav-menu-btn">Menu</summary>
-            <div class="nav-menu-list" role="list">
-              <a href="#identity" role="listitem"><span class="mono">01</span>Identity</a>
-              <a href="#stellium" role="listitem" hidden><span class="mono">02</span>Cluster</a>
-              <a href="#moon" role="listitem"><span class="mono">03</span>Lights</a>
-              <a href="#vocation" role="listitem"><span class="mono">04</span>Vocation</a>
-              <a href="#patterns" role="listitem"><span class="mono">05</span>Patterns</a>
-              <a href="#transits" role="listitem"><span class="mono">06</span>Now</a>
-              <button type="button" class="nav-menu-cast" id="open-cast-menu" role="listitem" aria-haspopup="dialog" aria-controls="cast" aria-expanded="false">Cast a chart</button>
-            </div>
+            <summary class="nav-menu-btn" aria-label="Menu: chapters and tools">Menu</summary>
+            <ul class="nav-menu-list">
+              <li><a href="#identity"><span class="mono">01</span>Identity</a></li>
+              <li><a href="#stellium" hidden><span class="mono">02</span>Cluster</a></li>
+              <li><a href="#moon"><span class="mono">03</span>Lights</a></li>
+              <li><a href="#vocation"><span class="mono">04</span>Vocation</a></li>
+              <li><a href="#patterns"><span class="mono">05</span>Patterns</a></li>
+              <li><a href="#transits"><span class="mono">06</span>Now</a></li>
+              <li class="nav-menu-vault"><button type="button" class="nav-menu-action" id="open-vault-menu" aria-haspopup="dialog" aria-controls="vault" aria-expanded="false">Vault</button></li>
+              <li><button type="button" class="nav-menu-action nav-menu-cast" id="open-cast-menu" aria-haspopup="dialog" aria-controls="cast" aria-expanded="false">Cast a chart</button></li>
+            </ul>
           </details>
         </div>
       </header>
 
+      <main id="main">
       <div class="pin-block">
       <div class="pin-sticky">
       <section class="hero" id="top" aria-labelledby="hero-title">
@@ -117,7 +125,7 @@
               <button type="button" class="btn btn-ghost btn-small" data-ring="vault">Vault chart</button>
             </div>
             <div class="hero-tools" id="hero-tools" hidden>
-              <button type="button" class="btn btn-ghost btn-small" id="plate-btn">Plate</button>
+              <button type="button" class="btn btn-ghost btn-small" id="plate-btn" title="Download the wheel as an image">Plate</button>
             </div>
           </div>
           <div class="solo" role="group" aria-label="Pattern solo">
@@ -135,9 +143,9 @@
             <dl class="birth mono" id="birth"></dl>
           </div>
           <div class="wheel-turn-row" id="wheel-turn-row">
-            <button type="button" class="wheel-turn" id="wheel-ccw" aria-label="Turn the wheel counter-clockwise">Turn left</button>
+            <button type="button" class="wheel-turn" id="wheel-ccw" aria-label="Turn left: rotate the wheel counter-clockwise">Turn left</button>
             <p class="wheel-hint mono" id="wheel-hint">Drag the wheel to turn it. Tap a glyph to read it.</p>
-            <button type="button" class="wheel-turn" id="wheel-cw" aria-label="Turn the wheel clockwise">Turn right</button>
+            <button type="button" class="wheel-turn" id="wheel-cw" aria-label="Turn right: rotate the wheel clockwise">Turn right</button>
           </div>
           <p class="await-caption mono" id="await-caption">Awaiting a clock.</p>
         </div>
@@ -155,7 +163,7 @@
         </div>
 
         <p class="hero-status" id="status" role="status"></p>
-        <noscript><p class="hero-status">This atlas draws the wheel with JavaScript. Enable it, then reload.</p></noscript>
+        <noscript><p class="hero-status">This atlas draws the wheel with JavaScript. Turn it on, then reload the page.</p></noscript>
       </section>
       </div>
 
@@ -295,7 +303,7 @@
           <div class="time-tools" id="time-tools">
             <label class="field">
               <span>Date</span>
-              <input type="date" id="transit-date">
+              <input type="date" id="transit-date" min="1800-01-01" max="2100-12-31">
             </label>
             <button type="button" class="btn btn-ghost" id="transit-now">This minute</button>
             <button type="button" class="btn btn-ghost" id="solar-return">Next solar return</button>
@@ -308,34 +316,47 @@
         </section>
 
       </div>
+      </main>
 
       <footer class="colophon">
-        <p data-slot="meta.houseSystem"></p>
-        <p>Tropical, apparent geocentric. Houses Porphyry, or solar if time is unknown. Copy original to this atlas. Computed in the browser. Nothing is uploaded.</p>
-        <h2 class="faq-title" id="faq">Questions</h2>
-        <dl class="faq">
-          <dt>Does birth data leave this device?</dt>
-          <dd>No. Cast, vault, and overlays run in the browser. Nothing is uploaded.</dd>
-          <dt>Which zodiac and houses?</dt>
-          <dd>Tropical apparent geocentric. Porphyry by default, or whole sign or equal. Solar chart if the birth time is unknown.</dd>
-          <dt>Can two charts share a wheel?</dt>
-          <dd>Yes. Save a chart in the Vault and set it as the outer ring. Rings are mutually exclusive: transits, progressed, or vault.</dd>
-          <dt>How do I wind time?</dt>
-          <dd>After a cast, the chronograph under the wheel winds Hour, Day, Month, Year, or Decade. Arrow keys step. Space plays. Nothing is uploaded.</dd>
-          <dt>What is the chronograph?</dt>
-          <dd>After you cast, chapter 06 winds Hour, Day, Month, Year, or Decade. Exact transit hits appear as jewels. Solar, lunar, Jupiter, and Saturn returns are first-class jumps. Nothing is uploaded.</dd>
-          <dt>How do I set the birth place?</dt>
-          <dd>Type a city name. Matching cities appear as you type. You can also enter latitude, longitude, and timezone, or use this location.</dd>
-        </dl>
-        <p class="mono">Clash Display and Satoshi, Indian Type Foundry via Fontshare. MIT. <a href="https://github.com/Pitchfork-and-Torch/natal-atlas">GitHub</a></p>
+        <div class="colophon-grid">
+          <section class="colophon-faq" aria-labelledby="faq">
+            <h2 class="faq-title" id="faq">Questions</h2>
+            <dl class="faq">
+            <dt>Does birth data leave this device?</dt>
+            <dd>No. Cast, vault, and overlays run in the browser. Nothing is uploaded.</dd>
+            <dt>Which zodiac and houses?</dt>
+            <dd>Tropical apparent geocentric. Porphyry by default, or whole sign or equal. Solar chart if the birth time is unknown.</dd>
+            <dt>Can two charts share a wheel?</dt>
+            <dd>Yes. Save a chart in the Vault and set it as the outer ring. Rings are mutually exclusive: transits, progressed, or vault.</dd>
+            <dt>How do I wind time?</dt>
+            <dd>After a cast, the chronograph under the wheel winds Hour, Day, Month, Year, or Decade. Arrow keys step. Space plays. Nothing is uploaded.</dd>
+            <dt>What is the chronograph?</dt>
+            <dd>After you cast, chapter 06 winds Hour, Day, Month, Year, or Decade. Exact transit hits appear as jewels. Solar, lunar, Jupiter, and Saturn returns are first-class jumps. Nothing is uploaded.</dd>
+            <dt>How do I set the birth place?</dt>
+            <dd>Type a city name. Matching cities appear as you type. You can also enter latitude, longitude, and timezone, or use this location.</dd>
+            </dl>
+          </section>
+          <div class="colophon-notes">
+            <p class="colophon-mark">Natal Atlas</p>
+            <p data-slot="meta.houseSystem"></p>
+            <p>Tropical, apparent geocentric. Houses Porphyry, or solar if time is unknown. Copy original to this atlas. Computed in the browser. Nothing is uploaded.</p>
+            <ul class="colophon-links">
+              <li><a href="https://github.com/Pitchfork-and-Torch/natal-atlas" rel="noopener">Source on GitHub</a></li>
+              <li><a href="https://jonbailey.xyz/" rel="noopener">Jon Bailey</a></li>
+              <li><a href="https://x.com/suddenlyjon" target="_blank" rel="noopener noreferrer">@suddenlyjon on X</a></li>
+            </ul>
+            <p class="colophon-credits mono">Clash Display and Satoshi, Indian Type Foundry via Fontshare. Astronomy Engine by Don Cross. City index from GeoNames, CC BY 4.0. MIT.</p>
+          </div>
+        </div>
       </footer>
-    </main>
+    </div>
 
     <aside class="dock" id="dock" aria-label="Inspector">
       <div class="dock-panel glass">
         <div class="dock-head">
           <span class="mono dock-kicker">Inspector</span>
-          <button type="button" class="btn btn-ghost btn-small" id="dock-plate">Plate</button>
+          <button type="button" class="btn btn-ghost btn-small" id="dock-plate" title="Download the wheel as an image">Plate</button>
           <button type="button" class="dock-close" id="dock-close" aria-label="Close inspector">
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.5" fill="none"></path></svg>
           </button>
@@ -359,16 +380,16 @@
       </div>
       <p class="cast-lead">Name, clock, and a place on Earth. Computed here. Nothing is uploaded.</p>
       <div class="cast-demos" id="cast-demos"></div>
-      <form class="cast-form" id="cast-form" autocomplete="off">
+      <form class="cast-form" id="cast-form" autocomplete="off" novalidate>
         <p class="cast-group-label">Who</p>
         <label class="field field-full">
           <span>Name</span>
-          <input name="name" id="cast-name" type="text" maxlength="80" placeholder="Who the chart belongs to" required>
+          <input name="name" id="cast-name" type="text" maxlength="80" placeholder="Who the chart belongs to" autocapitalize="words" enterkeyhint="next" required>
         </label>
         <p class="cast-group-label">Clock</p>
         <label class="field">
           <span>Year</span>
-          <input name="year" id="cast-year" type="number" min="1800" max="2100" required>
+          <input name="year" id="cast-year" type="number" inputmode="numeric" min="1800" max="2100" placeholder="1990" required>
         </label>
         <label class="field">
           <span>Month</span>
@@ -389,16 +410,17 @@
         </label>
         <label class="field">
           <span>Day</span>
-          <input name="day" id="cast-day" type="number" min="1" max="31" required>
+          <input name="day" id="cast-day" type="number" inputmode="numeric" min="1" max="31" placeholder="1" required>
         </label>
         <label class="field">
           <span>Hour</span>
-          <input name="hour" id="cast-hour" type="number" min="0" max="23" value="12">
+          <input name="hour" id="cast-hour" type="number" inputmode="numeric" min="0" max="23" value="12" aria-describedby="cast-clock-note">
         </label>
         <label class="field">
           <span>Minute</span>
-          <input name="minute" id="cast-minute" type="number" min="0" max="59" value="0">
+          <input name="minute" id="cast-minute" type="number" inputmode="numeric" min="0" max="59" value="0">
         </label>
+        <p class="field-note" id="cast-clock-note">24-hour clock, local time at the birth place.</p>
         <label class="field field-check">
           <input name="timeUnknown" id="cast-unknown" type="checkbox">
           <span>Time unknown (solar chart)</span>
@@ -406,9 +428,9 @@
         <p class="cast-group-label">Place</p>
         <label class="field field-full">
           <span class="sr-only">City</span>
-          <input name="placeSearch" id="cast-place" type="text" placeholder="Type a city name" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="place-list" aria-expanded="false">
+          <input name="placeSearch" id="cast-place" type="text" placeholder="Type a city name" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-controls="place-list" aria-expanded="false" aria-describedby="cast-coords">
         </label>
-        <ul class="place-list" id="place-list" role="listbox" hidden></ul>
+        <ul class="place-list" id="place-list" role="listbox" aria-label="Matching cities" hidden></ul>
         <input type="hidden" name="place" id="cast-place-full">
         <input type="hidden" name="timeZone" id="cast-tz">
         <input type="hidden" name="lat" id="cast-lat">
@@ -416,24 +438,26 @@
         <p class="cast-coords mono" id="cast-coords">Type a city, or open coordinates.</p>
         <details class="cast-advanced" id="cast-advanced">
           <summary>Coordinates and house system</summary>
-          <label class="field">
-            <span>Latitude</span>
-            <input name="latVisible" id="cast-lat-vis" type="number" step="0.0001" min="-90" max="90">
-          </label>
-          <label class="field">
-            <span>Longitude</span>
-            <input name="lonVisible" id="cast-lon-vis" type="number" step="0.0001" min="-180" max="180">
-          </label>
-          <label class="field">
-            <span>Timezone</span>
-            <select name="tzVisible" id="cast-tz-vis"></select>
-          </label>
-          <fieldset class="field field-full house-field">
-            <legend>Houses</legend>
-            <label><input type="radio" name="houseSystem" value="porphyry" checked> Porphyry</label>
-            <label><input type="radio" name="houseSystem" value="whole"> Whole sign</label>
-            <label><input type="radio" name="houseSystem" value="equal"> Equal</label>
-          </fieldset>
+          <div class="cast-advanced-grid">
+            <label class="field">
+              <span>Latitude</span>
+              <input name="latVisible" id="cast-lat-vis" type="number" inputmode="decimal" step="0.0001" min="-90" max="90" placeholder="51.5074">
+            </label>
+            <label class="field">
+              <span>Longitude</span>
+              <input name="lonVisible" id="cast-lon-vis" type="number" inputmode="decimal" step="0.0001" min="-180" max="180" placeholder="-0.1278">
+            </label>
+            <label class="field">
+              <span>Timezone</span>
+              <select name="tzVisible" id="cast-tz-vis"></select>
+            </label>
+            <fieldset class="field field-full house-field">
+              <legend>Houses</legend>
+              <label><input type="radio" name="houseSystem" value="porphyry" checked> Porphyry</label>
+              <label><input type="radio" name="houseSystem" value="whole"> Whole sign</label>
+              <label><input type="radio" name="houseSystem" value="equal"> Equal</label>
+            </fieldset>
+          </div>
         </details>
         <div class="cast-actions">
           <button type="submit" class="btn" id="cast-submit">Cast the wheel</button>

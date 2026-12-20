@@ -80,4 +80,10 @@ try {
 }
 assert(badLat, "latitude out of range must be rejected");
 
+assert(parseBirthHash("#c=n=Ada&y=1990&m=8&d=14") === null, "a link without coordinates must not read as 0, 0");
+assert(parseBirthHash("#c=n=Ada&y=1990&m=8&d=14&lat=&lon=") === null, "blank coordinates must not read as 0, 0");
+assert(parseBirthHash("#c=n=Ada&y=abc&m=8&d=14&lat=51.5&lon=-0.12") === null, "a non-numeric year must be rejected");
+const equator = parseBirthHash("#c=n=Ada&y=1990&m=8&d=14&lat=0&lon=0");
+assert(equator && equator.lat === 0 && equator.lon === 0, "an explicit 0, 0 is a real place");
+
 console.log("ok");

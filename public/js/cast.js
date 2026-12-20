@@ -16,7 +16,7 @@ import {
   sep,
   norm,
   chironLon,
-} from "./ephemeris.js?v=1.2.9";
+} from "./ephemeris.js?v=1.3.0";
 import {
   bodyHeadline,
   bodyReading,
@@ -31,7 +31,7 @@ import {
   themeTwoLights,
   themeVocation,
   themeUnknownTime,
-} from "./lexicon.js?v=1.2.9";
+} from "./lexicon.js?v=1.3.0";
 
 export const ASPECT_DEFS = [
   { type: "conjunction", angle: 0, orb: 8 },
@@ -511,6 +511,11 @@ export function rehouse(chart, system) {
 export function parseBirthForm(form) {
   const data = new FormData(form);
   const timeUnknown = data.get("timeUnknown") === "on";
+  // A blank coordinate is missing, not zero.
+  const coord = (key) => {
+    const raw = String(data.get(key) ?? "").trim();
+    return raw === "" ? NaN : Number(raw);
+  };
   return {
     name: String(data.get("name") || "").trim(),
     year: Number(data.get("year")),
@@ -520,8 +525,8 @@ export function parseBirthForm(form) {
     minute: Number(data.get("minute") || 0),
     timeUnknown,
     timeZone: String(data.get("timeZone") || "UTC"),
-    lat: Number(data.get("lat")),
-    lon: Number(data.get("lon")),
+    lat: coord("lat"),
+    lon: coord("lon"),
     place: String(data.get("place") || "").trim(),
     houseSystem: String(data.get("houseSystem") || "porphyry"),
   };

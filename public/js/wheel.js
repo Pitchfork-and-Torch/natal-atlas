@@ -460,6 +460,7 @@ export class NatalWheel {
       size = fitWheelSize({ wrapW, innerH, stackedCopyH });
       host.style.width = `${size}px`;
       host.style.height = `${size}px`;
+      host.style.setProperty("--stage-free", `${Math.max(0, Math.floor((wrapW - size) / 2))}px`);
       this.canvas.style.width = `${size}px`;
       this.canvas.style.height = `${size}px`;
     }

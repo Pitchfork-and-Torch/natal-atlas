@@ -6,6 +6,8 @@ $Project = "astrochart-jonbailey"
 
 if (-not (Test-Path (Join-Path $Public "index.html"))) { throw "missing public/index.html" }
 if (-not (Test-Path (Join-Path $Public "og.jpg"))) { throw "missing public/og.jpg" }
+if (-not (Test-Path (Join-Path $Public "404.html"))) { throw "missing public/404.html" }
+if (-not (Test-Path (Join-Path $Public "_headers"))) { throw "missing public/_headers" }
 
 Write-Host "[DEPLOY] Natal Atlas Pages project=$Project"
 Push-Location $Root
